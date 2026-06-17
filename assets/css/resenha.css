@@ -1,0 +1,106 @@
+:root {
+  color-scheme: light;
+  --page-bg: #edf7f4;
+  --text: #0f172a;
+  --muted: #64748b;
+  --border: #d7e3df;
+  --field: #ffffff;
+  --focus: #0d9488;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background:
+    linear-gradient(135deg, rgba(13, 148, 136, 0.08), rgba(14, 165, 233, 0.08)),
+    var(--page-bg);
+  color: var(--text);
+  font-family: Manrope, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.hero-panel {
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(239, 253, 248, 0.92)),
+    #ffffff;
+}
+
+.field {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.field > span {
+  color: #334155;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  min-height: 3rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--field);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  outline: none;
+  padding: 0.75rem 0.9rem;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.field input:focus,
+.field select:focus,
+.review-editor:focus-within {
+  border-color: var(--focus);
+  box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.13);
+}
+
+.review-editor {
+  min-height: 18rem;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 0.9rem;
+  background: #ffffff;
+}
+
+.review-editor .ql-toolbar {
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  background: #f8fafc;
+}
+
+.review-editor .ql-container {
+  min-height: 15rem;
+  border: 0;
+  font: 1rem/1.7 Manrope, system-ui, sans-serif;
+}
+
+.review-editor .ql-editor {
+  min-height: 15rem;
+}
+
+.swal2-popup {
+  font-family: Manrope, system-ui, sans-serif;
+  border-radius: 1rem;
+}
+
+.swal2-confirm {
+  border-radius: 0.75rem !important;
+  background: #0d9488 !important;
+  font-weight: 800 !important;
+}
+
+@media (max-width: 640px) {
+  .review-editor,
+  .review-editor .ql-container,
+  .review-editor .ql-editor {
+    min-height: 15rem;
+  }
+}
